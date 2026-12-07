@@ -25,7 +25,7 @@ if(NOT MSVC AND CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_link_options(-fsanitize=address,undefined)
 endif()
 
-add_library(common STATIC src/utils.c)
+add_library(common STATIC src/common.c)
 target_include_directories(common PUBLIC include)
 target_link_libraries(common PUBLIC Threads::Threads)
 if(UNIX AND NOT APPLE)
