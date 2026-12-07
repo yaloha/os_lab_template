@@ -61,28 +61,27 @@ void Waitforpid(pid_t pid) {
     }
 }
 
-/* Чтение с повтором прерванного вызова. Возвращает число прочитанных
- * байт, 0 при EOF; при ошибке завершает программу. */
 ssize_t Read(int fd, void *buf, size_t count) {
     ssize_t n;
     while ((n = read(fd, buf, count)) == -1) {
-        if (errno == EINTR) continue;
+        if (errno == EINTR) {
+            continue;
+        }
         perror("read");
         exit(EXIT_FAILURE);
     }
     return n;
 }
 
-/* Запись с добором при частичной записи и обработкой обрыва канала.
- * SIGPIPE должен быть проигнорирован в main (signal(SIGPIPE, SIG_IGN)),
- * иначе процесс погибнет по сигналу, не увидев EPIPE. */
 void Write(int fd, const void *buf, size_t count) {
     const char *ptr = (const char *)buf;
     size_t total = 0;
     while (total < count) {
         ssize_t n = write(fd, ptr + total, count - total);
         if (n == -1) {
-            if (errno == EINTR) continue;
+            if (errno == EINTR) {
+                continue;
+            }
             if (errno == EPIPE) {
                 fprintf(stderr, "write failed (child process terminated)\n");
                 exit(EXIT_FAILURE);

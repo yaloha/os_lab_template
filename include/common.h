@@ -10,7 +10,6 @@
 
 #define BUF_SIZE 4096
 
-/* Проверка системного вызова: признак ошибки -1. */
 #define CHECK_SYS(call)                                                     \
     do {                                                                    \
         if ((call) == -1) {                                                 \
@@ -20,7 +19,6 @@
         }                                                                   \
     } while (0)
 
-/* Проверка функции, возвращающей код ошибки (pthread_*, sem_*). */
 #define CHECK_ERR(call)                                                     \
     do {                                                                    \
         int err_code_ = (call);                                             \
@@ -31,8 +29,6 @@
         }                                                                   \
     } while (0)
 
-/* Обёртки системных вызовов: проверяют результат и завершают программу
- * с диагностикой вместо молчаливого продолжения. */
 void    Pipe(int pfds[2]);
 pid_t   Fork(void);
 void    Dup2(int oldfd, int newfd);
@@ -42,4 +38,4 @@ void    Waitforpid(pid_t pid);
 ssize_t Read(int fd, void *buf, size_t count);
 void    Write(int fd, const void *buf, size_t count);
 
-#endif // COMMON_H
+#endif
